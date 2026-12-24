@@ -69,14 +69,14 @@ function tape(){[...$('tape').children].forEach((row,i)=>{const me=i===L.max,g=g
  const bar=row.querySelector('i'),wd=Math.round(n/LOOP*200)/2+'%';if(bar.style.width!==wd)bar.style.width=wd;
  row.lastElementChild.textContent=me?((LOOP-f)/60).toFixed(1):g?'✓':'—'})}
 
-function burst(x,y,c){for(let i=0;i<26;i++)parts.push({x,y,vx:(Math.random()-.5)*7,vy:(Math.random()-.7)*7,a:1,c})}
+function burst(x,y,c){const count=/Android|iPhone|iPad/i.test(navigator.userAgent)?14:26;for(let i=0;i<count;i++)parts.push({x,y,vx:(Math.random()-.5)*7,vy:(Math.random()-.7)*7,a:1,c})}
 const cv=$('c');let x=cv.getContext('2d');
 const snow=Array.from({length:110},(_,i)=>({x:(i*97.3)%W,y:(i*53.9)%H,r:1+i%3*.7}));
 function rr(a,b,c,d,r,fill){x.fillStyle=fill;x.beginPath();x.roundRect(a,b,c,d,r);x.fill()}
 const sprites=new Map();
 function sprite(c){let s=sprites.get(c);if(s)return s;if(sprites.size>160)sprites.clear();s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,c);q.addColorStop(1,'transparent');g.fillStyle=q;g.fillRect(0,0,64,64);sprites.set(c,s);return s}
 function glow(cx,cy,r,c){if(r>0)x.drawImage(sprite(c),cx-r,cy-r,r*2,r*2)}
-function dust(a,b,n){for(let i=0;i<n;i++)parts.push({x:a,y:b-3,vx:(Math.random()-.5)*2.4,vy:-Math.random()*1.4,a:.7,c:'#dfe7ff'})}
+function dust(a,b,n){const count=/Android|iPhone|iPad/i.test(navigator.userAgent)?Math.ceil(n*.65):n;for(let i=0;i<count;i++)parts.push({x:a,y:b-3,vx:(Math.random()-.5)*2.4,vy:-Math.random()*1.4,a:.7,c:'#dfe7ff'})}
 let bg;
 const theme=()=>li===19||li===39?0:Math.floor(li/5)%4;
 const place=()=>[tr('Сортировочная','Сортувальна','Sorting room'),tr('Крыши','Дахи','Rooftops'),tr('Зимний лес','Зимовий ліс','Winter forest'),tr('Северный край','Північний край','Far north')][theme()];
@@ -333,7 +333,7 @@ function hud(){const left=(LOOP-f)/60,low=left<3,n=L.max;
  rr(448,18,148,9,4.5,'#070a1e');if(left>0)rr(448,18,Math.max(9,148*left/15),9,4.5,low?'#ff5d73':'#ffc46b');
  for(let i=0;i<n;i++){const g=ghosts[i],y=36+i*6;rr(364,y,232,3.5,2,'rgba(255,255,255,.12)');if(g){rr(364,y,232*g.length/LOOP,3.5,2,COL[i]+'66');rr(364,y,232*Math.min(f,g.length)/LOOP,3.5,2,COL[i])}}}
 function draw(){
- const k=Math.min(cv.clientWidth*devicePixelRatio,fancy?2200:1440)/W;if(cv.width!==Math.round(W*k)){cv.width=Math.round(W*k);cv.height=Math.round(H*k)}
+ const mobileCap=/Android|iPhone|iPad/i.test(navigator.userAgent)?1100:(fancy?2200:1440);const k=Math.min(cv.clientWidth*devicePixelRatio,mobileCap)/W;if(cv.width!==Math.round(W*k)){cv.width=Math.round(W*k);cv.height=Math.round(H*k)}
  x.setTransform(k,0,0,k,0,0);back();extras();garland();world();squash*=.82;
  ghosts.forEach((g,i)=>{const winner=state==='replay'&&i===ghosts.length-1,o=ghostAt(g,f),q=ghostAt(g,Math.max(0,f-1));hero({...o,vx:o.x-q.x,vy:o.y-q.y,ground:Math.abs(o.y-q.y)<.5},winner?'#ffc46b':COL[i],!winner,winner?'':i+1)});
  if(state!=='replay')hero(p,'#ffc46b',false);
