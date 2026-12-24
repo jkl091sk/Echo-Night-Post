@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Эхо: ночная почта</title>
+<meta name="claude:search" content="Браузерная головоломка-платформер про петли времени: прошлые попытки возвращаются призраками и помогают пройти уровень. Восемьдесят уровней в четырёх зимних локациях, с пружинами, шипами, лентами и лучами, управление клавиатурой или касанием.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div><h1>Эхо</h1><p>Ночная смена на почте, где напарник — это вы сами</p></div><div id="pages" aria-label="Главы"></div><nav id="levels" aria-label="Уровни"></nav></header>
+
+<div class="stage"><canvas id="c" aria-label="Игровое поле"></canvas>
+<div class="overlay" id="ov"><div><h2 id="ovT"></h2><p id="ovP"></p><button class="primary" id="ovB"></button></div></div></div>
+
+<section class="tape" id="tape" aria-label="Записи петли"></section>
+<div class="pad"><div><button data-k="l" aria-label="Влево">◀</button> <button data-k="r" aria-label="Вправо">▶</button></div><button data-k="j" aria-label="Прыжок">▲</button></div>
+<div class="actions"><button class="primary" id="bEcho">Записать эхо (R)</button><button id="bUndo">Убрать последнее эхо (Z)</button><button id="bReset">Уровень заново (X)</button><button id="bSound">Звук: выкл</button><button id="bFull">Во весь экран (F)</button></div>
+<p class="hint" id="hint"></p>
+<p class="hint keys">Ходить: <kbd>←</kbd> <kbd>→</kbd> или <kbd>A</kbd> <kbd>D</kbd>. Прыгать: <kbd>пробел</kbd>, <kbd>↑</kbd> или <kbd>W</kbd>.</p>
+</main>
+<script src="js/levels.js"></script>
+<script src="js/game.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/mobile.js"></script>
+
+</body>
+</html>
